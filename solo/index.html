@@ -592,7 +592,7 @@
 
   /* ---------- chrono ---------- */
   #conthint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:60;font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:#7182ac;text-transform:uppercase;display:none;animation:pulse 1.7s ease-in-out infinite;pointer-events:none}
-  #chrono{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:48;font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--green);opacity:0;text-shadow:0 0 16px rgba(34,229,138,.4)}
+  #chrono{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:48;font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--green);opacity:0;display:none;text-shadow:0 0 16px rgba(34,229,138,.4)}
   #chrono.tr{left:auto;right:22px;transform:none} #chrono.tl{left:22px;transform:none}
   #chrono.br{left:auto;right:22px;top:auto;bottom:16px;transform:none} #chrono.bl{left:22px;top:auto;bottom:16px;transform:none}
   #chrono b{font-family:var(--anton);font-size:22px;letter-spacing:.04em;margin-left:8px}
@@ -1377,7 +1377,7 @@ async function sequence(){
 }
 
 async function bootTerminal(){
-  gsap.to('#chrono',{opacity:1,duration:.6}); chronoOn=true; chronoTick();
+  /* chrono retiré — la JPO utilise son propre chrono physique (pas de décompte ni de fin par timeout) */
   const o=$('#termout'); const add=(t,c)=>{ const d=document.createElement('div'); d.className='l '+(c||''); d.textContent=t; o.appendChild(d); };
   const boot=[['KERNEL // point d\'entrée — SECTEUR 01','dim'],['établissement du canal sécurisé… ok','dim'],['injection de l\'opérateur… ok','dim'],['',''],['WRAITH','hi'],['secteur : cybersécurité','dim'],['statut : VERROUILLÉ par NYX','']];
   for(const [t,c] of boot){ add(t,c); blip(520); await wait(320); }

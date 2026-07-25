@@ -831,7 +831,7 @@
       <span class="cur" id="secCur">— Secteur</span>
       <span class="team" id="secTeam"></span>
       <span class="prog5"><span id="prog5lbl">DÉFI 1 / 5</span><span class="dots" id="prog5dots"></span></span>
-      <span class="chrono" id="secChrono">10:00</span>
+      <span class="chrono" id="secChrono" style="display:none">10:00</span>
       <span class="pts" id="secPts">⭐ 0</span>
     </div>
     <div class="grid">
@@ -1208,12 +1208,8 @@ const CHRONO_TOTAL = 10*60;
 let chronoLeft=CHRONO_TOTAL, chronoInt=null;
 function fmtTime(s){ const m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
 function startChrono(){
-  stopChrono(); chronoLeft=CHRONO_TOTAL; updChrono();
-  chronoInt=setInterval(()=>{
-    chronoLeft--; updChrono();
-    if(chronoLeft<=10 && chronoLeft>0) sndTick();
-    if(chronoLeft<=0){ stopChrono(); timeUp(); }
-  }, 1000);
+  /* chrono retiré — la JPO utilise son propre chrono physique (pas de décompte ni d'écran « temps écoulé ») */
+  stopChrono();
 }
 function stopChrono(){ if(chronoInt){ clearInterval(chronoInt); chronoInt=null; } }
 function updChrono(){ const el=$('#secChrono'); el.textContent=fmtTime(Math.max(0,chronoLeft)); el.classList.toggle('warn', chronoLeft<=60); }
